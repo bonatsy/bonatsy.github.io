@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BONATSY Design — Song Previews</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14110d; color: #efe6d4; font: 17px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  header img { width: 48px; height: auto; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: .04em; color: #d9b45a; }
+  p.lead { color: #b9ad97; margin: 4px 0 28px; }
+  section { background: #1f1a14; border: 1px solid #3a3024; border-radius: 12px; padding: 18px; margin-bottom: 16px; scroll-margin-top: 16px; }
+  section:target { border-color: #d9b45a; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #b9ad97; font-size: 14px; margin: 0 0 12px; }
+  audio { width: 100%; }
+  footer { color: #8a7f6c; font-size: 13px; margin-top: 28px; }
+  .play { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .play button { width:64px; height:64px; border-radius:50%; border:0; background:#d9b45a; cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 18px rgba(217,180,90,.35); flex:none; }
+  .play button:hover { background:#e8c66d; }
+  .play svg { width:26px; height:26px; fill:#14110d; }
+  .play span { color:#d9b45a; font-size:15px; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="ba.png" alt="BA">
+    <h1>BONATSY DESIGN</h1>
+  </header>
+  <p class="lead">25-second previews. Press play to listen. The full songs are available in our Etsy shop.</p>
+
+  <section id="fr">
+    <h2>Maman — French</h2>
+    <p class="sub">« Vous savez de qui je parle » · male and female duet</p>
+    <audio controls preload="metadata" src="maman-fr.mp3"></audio>
+  </section>
+
+  <section id="en">
+    <h2>Mom — English</h2>
+    <p class="sub">“You Know Who I'm Talking About” · male and female duet</p>
+    <audio controls preload="metadata" src="mom-en.mp3"></audio>
+  </section>
+
+  <section id="ar">
+    <h2>Ommi — Arabic</h2>
+    <p class="sub">« أنتم تعرفون من أعني » · male and female duet</p>
+    <audio controls preload="metadata" src="ommi-ar.mp3"></audio>
+  </section>
+
+  <section id="es">
+    <h2>Mamá — Spanish</h2>
+    <p class="sub">« Ya saben de quién hablo »</p>
+    <audio controls preload="metadata" src="mama-es.mp3"></audio>
+  </section>
+
+  <section id="breath">
+    <h2>Breath of the Soul</h2>
+    <p class="sub">Cinematic instrumental</p>
+    <audio controls preload="metadata" src="breath-of-the-soul.mp3"></audio>
+  </section>
+
+  <section id="fiqatli">
+    <h2>Fi Qatli Hayati</h2>
+    <p class="sub">Arabic Sufi chant</p>
+    <audio controls preload="metadata" src="fi-qatli-hayati.mp3"></audio>
+  </section>
+
+  <footer>© BONATSY Design</footer>
+</main>
+<script>
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+document.querySelectorAll('section audio').forEach(a=>{
+  const w=document.createElement('div');w.className='play';
+  const b=document.createElement('button');b.setAttribute('aria-label','Play preview');b.innerHTML=PLAY;
+  const t=document.createElement('span');t.textContent='PLAY PREVIEW';
+  w.append(b,t);a.before(w);
+  b.onclick=()=>{if(a.paused){document.querySelectorAll('audio').forEach(o=>o!==a&&o.pause());a.play()}else a.pause()};
+  a.addEventListener('play',()=>{b.innerHTML=PAUSE;t.textContent='PAUSE'});
+  a.addEventListener('pause',()=>{b.innerHTML=PLAY;t.textContent='PLAY PREVIEW'});
+});
+const k=location.pathname.replace(/^\/|\.html$/g,'').replace(/\/$/,'');
+if(k){const el=document.getElementById(k);if(el){location.hash='';el.style.borderColor='#d9b45a';el.scrollIntoView({block:'start'});document.querySelectorAll('section').forEach(x=>{if(x!==el)x.style.opacity='.55'})}}
+</script>
+</body>
+</html>
